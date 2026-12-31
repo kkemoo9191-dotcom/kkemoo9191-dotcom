@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بريد حب مرسل ل مريومتي ♥️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #e8dcc8;
+      --parchment-dark: #d9c7aa;
+      --burgundy: #6e141c;
+      --burgundy-light: #8f2832;
+      --ink: #2b1d1d;
+      --gold: #b88a44;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Amiri', serif;
+      background: #1f1414;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Background floating hearts container */
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 24px;
+      animation: floatUp 3s ease-in forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.4); opacity: 0; }
+    }
+
+    /* Lock Screen */
+    #lock-screen {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .envelope-card {
+      background: radial-gradient(circle at center, #efe4d2 0%, #dcc8a9 100%);
+      border: 2px solid #b89f7d;
+      border-radius: 16px;
+      padding: 36px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(110, 20, 28, 0.08);
+      position: relative;
+    }
+
+    .wax-seal {
+      width: 68px;
+      height: 68px;
+      background: radial-gradient(circle at 30% 30%, #9b222d, #5c0d14);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4d9c6;
+      font-size: 28px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35), inset 0 0 10px rgba(255,255,255,0.2);
+      border: 2px dashed rgba(244, 217, 198, 0.4);
+    }
+
+    .lock-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 28px;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+
+    .lock-subtitle {
+      font-size: 17px;
+      color: #5c4338;
+      margin-bottom: 22px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 20px;
+      text-align: center;
+      border: 2px solid #b89f7d;
+      border-radius: 10px;
+      background: rgba(255, 252, 246, 0.85);
+      color: var(--burgundy);
+      letter-spacing: 3px;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .pass-input:focus {
+      border-color: var(--burgundy);
+    }
+
+    .unlock-btn {
+      width: 100%;
+      padding: 12px;
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      font-weight: bold;
+      background: var(--burgundy);
+      color: #f7efe2;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .unlock-btn:hover {
+      background: var(--burgundy-light);
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.98);
+    }
+
+    .hint-btn {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: #7c5c4a;
+      font-family: 'Amiri', serif;
+      font-size: 15px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .hint-text {
+      display: none;
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--burgundy);
+      background: rgba(110, 20, 28, 0.07);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .message-box {
+      margin-top: 14px;
+      font-size: 17px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    .error-msg {
+      color: #a6111c;
+    }
+
+    .success-msg {
+      color: #1f6b3b;
+      font-size: 19px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* Booklet View */
+    #booklet-screen {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #f3e5cf;
+      font-size: 15px;
+    }
+
+    .action-btn {
+      background: var(--burgundy);
+      color: #f7efe2;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: 'Amiri', serif;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .page-card {
+      display: none;
+      width: 100%;
+      min-height: 640px;
+      background-color: var(--parchment);
+      background-image: radial-gradient(circle at center, rgba(255,255,255,0.25) 0%, rgba(168,140,104,0.18) 100%);
+      border: 2px solid #bfa684;
+      border-radius: 12px;
+      padding: 40px 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .page-card.active {
+      display: flex;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Repeating watermark */
+    .watermark {
+      position: absolute;
+      inset: -20px;
+      pointer-events: none;
+      opacity: 0.14;
+      font-family: 'Great Vibes', cursive;
+      font-size: 24px;
+      color: var(--burgundy);
+      line-height: 2.2;
+      transform: rotate(-12deg);
+      word-spacing: 14px;
+      z-index: 0;
+      user-select: none;
+    }
+
+    .heart-bg {
+      position: absolute;
+      width: 240px;
+      height: 220px;
+      background: rgba(163, 73, 78, 0.18);
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: 0;
+      clip-path: path('M120 210 C120 210 10 140 10 68 C10 30 40 6 75 6 C98 6 113 20 120 34 C127 20 142 6 165 6 C200 6 230 30 230 68 C230 140 120 210 120 210 Z');
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .cover-heart {
+      width: 200px;
+      height: 185px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, #7c1821, #4a0a10);
+      border: 4px dashed #d69d9d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #f9ece0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      border-radius: 28px;
+      transform: rotate(-2deg);
+    }
+
+    .cover-date {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .cover-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 30px;
+      color: var(--burgundy);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .cover-sub {
+      font-size: 20px;
+      color: #462c25;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .cover-footer {
+      font-size: 16px;
+      color: var(--burgundy);
+      margin-top: 6px;
+    }
+
+    .section-heading {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 34px;
+      color: var(--burgundy);
+      margin-bottom: 24px;
+    }
+
+    .letter-text {
+      font-size: 21px;
+      line-height: 2.05;
+      color: #241818;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .letter-text p {
+      margin-bottom: 18px;
+    }
+
+    .closing-box {
+      background: rgba(255, 250, 240, 0.85);
+      border: 1px solid #cbb597;
+      border-radius: 10px;
+      padding: 22px 18px;
+      margin-top: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .signature-box {
+      margin-top: 22px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 20px;
+      color: var(--burgundy);
+      line-height: 1.8;
+    }
+
+    .nav-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 10px;
+      background: var(--burgundy);
+      color: #f7efe2;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Amiri', serif;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      color: #f3e5cf;
+      font-size: 16px;
+      min-width: 70px;
+      text-align: center;
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      body {
+        background: #fff;
+        display: block;
+      }
+      #lock-screen, .top-bar, .nav-bar, #hearts-container {
+        display: none !important;
+      }
+      #booklet-screen {
+        display: block !important;
+        max-width: none;
+        padding: 0;
+      }
+      .page-card {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        min-height: 100vh;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="hearts-container"></div>
+
+  <!-- Lock Screen -->
+  <div id="lock-screen">
+    <div class="envelope-card" id="envelope">
+      <div class="wax-seal">❤</div>
+      <h1 class="lock-title">بريد حب مرسل ل مريومتي ♥️</h1>
+      <p class="lock-subtitle">أدخلي كلمة المرور لفتح الرسالة</p>
+      <input type="password" id="password-input" class="pass-input" placeholder="•••••••" />
+      <button class="unlock-btn" onclick="checkPassword()">فتح الرسالة</button>
+      <button class="hint-btn" onclick="toggleHint()">تلميح لكلمة المرور</button>
+      <div class="hint-text" id="hint-text">تاريخ مميز: بداية نوفمبر 2026 (1/11/2026 بدون فواصل)</div>
+      <div class="message-box" id="message-box"></div>
+    </div>
+  </div>
+
+  <!-- Booklet Screen -->
+  <div id="booklet-screen">
+    <div class="top-bar">
+      <span>بريد حب مرسل ل مريومتي ♥️</span>
+      <button class="action-btn" onclick="window.print()">تحميل / طباعة كـ PDF</button>
+    </div>
+
+    <!-- Page 1: Cover -->
+    <div class="page-card active" data-page="1">
+      <div class="watermark">I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you</div>
+      <div class="page-content">
+        <div class="cover-heart">
+          <div style="font-size:36px; margin-bottom:6px;">♥</div>
+          <div class="cover-date">١ يناير ٢٠٢٧</div>
+        </div>
+        <h1 class="cover-title">أريد كل اعوامي برفقتك<br>ي رفيقه قلبي</h1>
+        <p class="cover-sub">رسالة من أعماق قلبي إلي قلب مريومتي ♥️</p>
+        <p class="cover-footer">بريد حب مرسل ل مريومتي ♥️</p>
+      </div>
+    </div>
+
+    <!-- Page 2: Dedication -->
+    <div class="page-card" data-page="2">
+      <div class="watermark">I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you</div>
+      <div class="heart-bg"></div>
+      <div class="page-content">
+        <h2 class="section-heading">اهداء الي مريومتي</h2>
+        <div class="letter-text">
+          <p>إلى التي تطيبُ الحياة بقربها،<br>
+          التي ملكت قلبي بدون مقدمات،<br>
+          ويأنسُ قلبي بذكرها،<br>
+          إلى التي أحببتُ فيها عمري وما تبقى منه،<br>
+          وأودعتُ لديها من الأماني ما أرجو أن أحيا طويلاً لأراه يتحقق.<br>
+          إليكِ يا حبيبتي أهدي حرفي.<br>
+          يا أحنَّ ما وهبتني الأقدار، ويا أعزَّ ما أستودع الله في مستهل كل عام.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page-card" data-page="3">
+      <div class="watermark">I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you</div>
+      <div class="heart-bg"></div>
+      <div class="page-content">
+        <div class="letter-text">
+          <p>ها هو العام يتهيأ للرحيل، وفي نفسي امتنان عظيم لكل ما غمرتِ به أيامي من الحبّ والأنس، وللطمأنينة التي تسري في روحي كلما سمعتُ صوتكِ، ولوجهكِ الذي أودّ لو أطيل النظر إليه حتى أشبع من العمر كلّه.</p>
+          <p>أحبك بطريقه ليس لها وصف وگأنني جمعت كل الحب الذي بداخلي واعطيته لك لوحدك فقط ي مريومتي حبيبتي لو رجعت للأعوام الماضيه لكنت اختارتك أن تكوني معي رفيقه قلبي وحبيبة عمري لأخر انفاسي</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page-card" data-page="4">
+      <div class="watermark">I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you</div>
+      <div class="heart-bg"></div>
+      <div class="page-content">
+        <div class="letter-text">
+          <p>أتعلمين يا حبيبتي؟<br>
+          كلّما سرحتُ بخيالي نحو الأعوام المقبلة، وجدتكِ تسكنين كل ما رسمه خيالي من صور للحياة الهانئة، في صباحاتي الوادعة، وفي أمسياتي الدافئة، وفي البيت الذي أرجو أن يأوينا يوماً، فتألفُ جدرانه ضحكاتنا، وتشهد زواياه على محبّتنا.<br>
+          أرجو أن يُمهلنا العمر حتى نشبع قلوبنا من الأنس ببعضنا، وأن ندرك من الأيام ما يجعلنا نتأمل سنواتنا الماضية بقلوب راضية، ونحمد الله على كل لحظة وهبنا إياها معاً.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 5 -->
+    <div class="page-card" data-page="5">
+      <div class="watermark">I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you</div>
+      <div class="heart-bg"></div>
+      <div class="page-content">
+        <div class="letter-text">
+          <p>أنتِ أملي الذي أطلّ من خلاله على الغد بعين محبّة، وبلادي التي يطيب لي أن أقضي العمر آوي إليها، فأطمئنّ في رحابها، وأستريح من معاناة أيامي بين ذراعيها.</p>
+          <p>أنتِ شمسي التي تستضيء بها نواحي روحي، وليلي الذي ألوذ بسكينته حين يضنيني النهار، وأنتِ من أحبّ أن أفضي إليها بكل ما يسكنني، من أفراح صغيرة وأحزان دفينة وأحلامٍ أخبّئها بيني وبين مُجيب الدُّعاء.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 6 -->
+    <div class="page-card" data-page="6">
+      <div class="watermark">I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you</div>
+      <div class="heart-bg"></div>
+      <div class="page-content">
+        <div class="letter-text">
+          <p>أحبّ أمنياتي في هذا العام وأولها وآخرها أن يُحسن الله إلى قلبكِ، وأن يُسبغ عليكِ من نعمه ما تقرّ به عيناكِ، وأن يجعل لي نصيباً من كلّ فرحةٍ تزوركِ.<br>
+          أودّ أن أمنحكِ من الحنان ما يهوّن عليكِ مشقّة العمر، وأن أحيط روحكِ بالمحبّة ما استطعتُ، وأن تجدي في قلبي على الدوام سعةً لأحزانكِ، وموضعاً لأحلامكِ، وأنساً لوحشتكِ.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 7: Closing -->
+    <div class="page-card" data-page="7">
+      <div class="watermark">I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you I love you</div>
+      <div class="page-content">
+        <h2 class="section-heading">ختاماً</h2>
+        <div class="wax-seal" style="width:52px;height:52px;font-size:20px;margin:-10px auto 14px;">♥</div>
+        <div class="closing-box">
+          <div class="letter-text" style="font-size:19px;">
+            <p>يا ساكنةَ القلب، ويا حبيبةَ العمر،<br>
+            إنّني أستقبل عاماً جديداً بكل ما في نفسي من الرجاء بأن يديمكِ الله لي، ويبارك لي في محبّتكِ، ويهبني أعواماً كثيرة إلى جواركِ، أقضيها في تأمّل عينيكِ، والإصغاء إلى حديثكِ، والامتنان لوجودكِ.<br>
+            فكلّ عام وأنتِ قرّة عيني، وسرور نفسي، وأحبّ أمنيات العمر إلى قلبي، وكلّ عام ولي من الحياة حظّ رفقتكِ، ونعيم محبّتكِ، ودفء قربكِ.</p>
+          </div>
+        </div>
+        <div class="signature-box">
+          كرومتك<br>
+          يتمني لك عام جديد وبدايه موفقه وعام مليئ بالطاعه والحب لأوزعتي
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">السابق</button>
+      <span class="page-indicator" id="page-indicator">1 / 7</span>
+      <button class="nav-btn" id="next-btn" onclick="changePage(1)">التالي</button>
+    </div>
+  </div>
+
+  <script>
+    const CORRECT_PASS = "1112026";
+    let currentPage = 1;
+    const totalPages = 7;
+
+    function toggleHint() {
+      const hint = document.getElementById('hint-text');
+      hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function spawnHearts() {
+      const container = document.getElementById('hearts-container');
+      const emojis = ['♥️', '❤️', '💕', '💖'];
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.fontSize = (18 + Math.random() * 20) + 'px';
+          container.appendChild(heart);
+          setTimeout(() => heart.remove(), 3100);
+        }, i * 80);
+      }
+    }
+
+    function checkPassword() {
+      const input = document.getElementById('password-input').value.trim();
+      const msgBox = document.getElementById('message-box');
+      const envelope = document.getElementById('envelope');
+
+      if (input === CORRECT_PASS) {
+        msgBox.className = 'message-box success-msg';
+        msgBox.textContent = 'شطورة طول عمرك ي مريومتي ♥️';
+        spawnHearts();
+        setTimeout(() => {
+          document.getElementById('lock-screen').style.display = 'none';
+          document.getElementById('booklet-screen').style.display = 'flex';
+          updateNav();
+        }, 1600);
+      } else {
+        msgBox.className = 'message-box error-msg';
+        msgBox.textContent = 'شكلك نسيتي ي اوزعتي حاولي مرة كمان';
+        envelope.classList.remove('shake');
+        void envelope.offsetWidth;
+        envelope.classList.add('shake');
+      }
+    }
+
+    document.getElementById('password-input').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') checkPassword();
+    });
+
+    function showPage(num) {
+      document.querySelectorAll('.page-card').forEach(p => p.classList.remove('active'));
+      const target = document.querySelector(`.page-card[data-page="${num}"]`);
+      if (target) target.classList.add('active');
+      currentPage = num;
+      updateNav();
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        showPage(next);
+      }
+    }
+
+    function updateNav() {
+      document.getElementById('page-indicator').textContent = `${currentPage} / ${totalPages}`;
+      document.getElementById('prev-btn').disabled = currentPage === 1;
+      document.getElementById('next-btn').disabled = currentPage === totalPages;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('booklet-screen').style.display === 'flex') {
+        if (e.key === 'ArrowLeft') changePage(1);
+        if (e.key === 'ArrowRight') changePage(-1);
+      }
+    });
+
+    // Touch swipe navigation
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (document.getElementById('booklet-screen').style.display !== 'flex') return;
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) changePage(1);
+        else changePage(-1);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
